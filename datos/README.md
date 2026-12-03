@@ -38,3 +38,21 @@ datos/
 | sesiones.jsonl               | 4.840      | 0,8 MB                          |
 | comidas.csv                  | 22.106     | 1,0 MB                          |
 | dispositivos.csv             | 315        | 20 KB                           |
+
+## Muestra usada en la E2
+
+No hay que preparar archivos aparte: el notebook `entregas/E2/src/pipeline_E2.ipynb` lee los datos completos ubicados como se indica arriba y **selecciona la muestra él mismo**. Toma el 50 % de los usuarios (152 de 300; 162 relojes), estratificado por modelo de reloj y zona horaria, con sus 61 días completos. La selección es reproducible: dentro de cada estrato se ordena por `md5(AuthorId)`. Para usar todos los usuarios, cambiar `FRACCION_MUESTRA = 1.0` en la celda de parámetros.
+
+## Lakehouse generado por la E2
+
+Al ejecutarse, el pipeline crea `datos/lake/` (≈1,4 GB, no se sube al repositorio):
+
+```
+datos/lake/
+  bronce/   mediciones/fecha_recepcion=AAAA-MM-DD/HH.jsonl.gz · app/ · catalogo/   (copia del crudo)
+  plata/    mediciones/fecha_local=AAAA-MM-DD/parte_0.parquet · sesiones, comidas, comidas_cuarentena, recetas, resenas, dispositivos (.parquet)
+  oro/      fct_balance_diario/mes=AAAA-MM/ · fct_comida/mes=AAAA-MM/ · dim_usuario, dim_fecha, dim_receta, dim_actividad (.parquet)
+  comparacion/mediciones.csv   (solo para la medición CSV vs. Parquet de la sección 5.3 del Enunciado; ≈0,8 GB)
+```
+
+Se puede borrar `datos/lake/` en cualquier momento: el notebook lo reconstruye completo.
