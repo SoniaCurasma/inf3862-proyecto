@@ -1,0 +1,13 @@
+# Datos: no se suben al repositorio (se obtienen desde Canvas, ver datos/README.md)
+datos/*
+!datos/README.md
+
+# Python / Jupyter
+__pycache__/
+*.pyc
+.ipynb_checkpoints/
+.venv/
+
+# Sistema operativo
+.DS_Store
+Thumbs.db
