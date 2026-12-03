@@ -18,9 +18,9 @@ Una app de recetas basada en Food.com recibe la actividad física de los relojes
 ## Entregas
 
 | Entrega | Contenido | Estado |
-|------------------------|------------------------|------------------------|
+|----|----|----|
 | **E1 · Diseño de datos** | [Informe PDF](entregas/E1/informe.pdf) · [diagramas y notebook de perfilamiento](entregas/E1/anexos/) | Entregada el 16-11-2026 |
-| E2 · Ingesta y procesamiento | Pipeline mínimo (notebook) sobre datos reales | Pendiente (30-11-2026) |
+| **E2 · Ingesta y procesamiento** | [Informe PDF](entregas/E2/informe.pdf) · [notebook del pipeline](entregas/E2/src/pipeline_E2.ipynb) · [anexos](entregas/E2/anexos/) (DAG editable y notebook ejecutado en HTML) | Entregada el 02-12-2026 |
 | E3 · Datos para ML y arquitectura final | Dataset de modelamiento, modelo base, arquitectura | Pendiente (14-12-2026) |
 
 El registro de decisiones del proyecto está en [`decisiones.md`](decisiones.md).
@@ -34,6 +34,11 @@ entregas/
   E1/
     informe.pdf        ← informe de la Entrega 1 (3 páginas + anexos)
     anexos/            ← Figura1 (arquitectura), Figura2 (modelo OLTP entidad-relación), Figura3 (modelo OLAP estrella) y explorar_bases.ipynb
+  E2/
+    informe.pdf        ← informe de la Entrega 2 (pipeline, medición y análisis de escala)
+    src/
+      pipeline_E2.ipynb  ← pipeline bronce → plata → oro con DuckDB (se ejecuta de principio a fin)
+    anexos/            ← Figura1_DAG (png y pptx editable) y pipeline_E2.html (notebook ya ejecutado)
 pyproject.toml         ← versión de Python y dependencias (uv)
 uv.lock                ← versiones exactas, para reproducir el entorno
 datos/
@@ -45,6 +50,25 @@ datos/
 Los datos los entrega el curso en Canvas y **no se suben** a este repositorio. Las instrucciones para obtenerlos y ubicarlos están en [`datos/README.md`](datos/README.md).
 
 ## Entorno y ejecución
+
+### E2: pipeline (notebook principal)
+
+1.  Descomprimir `foodcom.rar` y `wearable.rar` dentro de `datos/`, como indica [`datos/README.md`](datos/README.md).
+
+2.  Desde la carpeta del proyecto:
+
+    ``` bash
+    uv sync                  # crea .venv con las versiones exactas de uv.lock (DuckDB, pandas, matplotlib, psutil, JupyterLab)
+    uv run jupyter lab       # abre JupyterLab
+    ```
+
+3.  Abrir `entregas/E2/src/pipeline_E2.ipynb` y ejecutar *Kernel → Restart Kernel and Run All Cells*. Tarda unos 2 a 5 minutos con 16 GB de RAM.
+
+4.  El pipeline escribe el lakehouse en `datos/lake/` (`bronce/`, `plata/`, `oro/`), que **no** se sube al repositorio. La muestra (50 % de los usuarios, estratificada) se controla con `FRACCION_MUESTRA` en la primera celda de parámetros. Con `1.0` se procesan los 300 usuarios.
+
+5.  (Opcional) Guardar el notebook ejecutado en HTML: `uv run jupyter nbconvert --to html entregas/E2/src/pipeline_E2.ipynb --output-dir entregas/E2/anexos`.
+
+### E1: perfilamiento
 
 La E1 no exige código. El notebook `entregas/E1/anexos/explorar_bases.ipynb` documenta el perfilamiento de los datos (volúmenes y problemas citados en el informe) y, en su etapa 11, ejecuta las consultas C1–C7 del Anexo D sobre una versión mínima de las tablas diseñadas. Se ejecuta en **JupyterLab**:
 
@@ -62,6 +86,6 @@ La E1 no exige código. El notebook `entregas/E1/anexos/explorar_bases.ipynb` do
 ## Hoja de ruta (coherencia entre entregas)
 
 | Entrega | Qué se construye sobre la E1 |
-|------------------------------------|------------------------------------|
-| E2 | Notebook con DuckDB: cargar el crudo (bronce), aplicar reglas de calidad (duplicados, nulos, claves que no calzan, kcal extremas), escribir plata en Parquet particionado por día local, construir `fct_balance_diario` y `dim_usuario`, y ejecutar C4–C6. |
+|----|----|
+| E2 ✅ | Notebook con DuckDB: bronce (crudo por fecha de recepción) → plata (14 reglas de calidad, Parquet particionado por día local) → oro (`fct_balance_diario`, `fct_comida` y 4 dimensiones, por mes); C4–C6; medición CSV vs. Parquet y poda de particiones; análisis de escala. |
 | E3 | Tabla de modelamiento usuario-día (la misma granularidad del hecho): objetivo = kcal gastadas del día; variables disponibles a las 18:00 (gasto y pasos hasta las 18:00, pasos de las últimas 3 h, promedio de los 7 días previos, tipo de día, modelo de reloj); separación temporal; referencia trivial = promedio histórico del usuario. |
