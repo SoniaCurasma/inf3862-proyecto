@@ -19,9 +19,9 @@ Una app de recetas basada en Food.com recibe la actividad física de los relojes
 
 | Entrega | Contenido | Estado |
 |----|----|----|
-| **E1 · Diseño de datos** | [Informe PDF](entregas/E1/informe.pdf) · [diagramas y notebook de perfilamiento](entregas/E1/anexos/) | Entregada el 16-11-2026 |
-| **E2 · Ingesta y procesamiento** | [Informe PDF](entregas/E2/informe.pdf) · [notebook del pipeline](entregas/E2/src/pipeline_E2.ipynb) · [anexos](entregas/E2/anexos/) (DAG editable y notebook ejecutado en HTML) | Entregada el 02-12-2026 |
-| E3 · Datos para ML y arquitectura final | Dataset de modelamiento, modelo base, arquitectura | Pendiente (14-12-2026) |
+| **E1: Diseño de datos** | [Informe PDF](entregas/E1/informe.pdf); [diagramas y notebook de perfilamiento](entregas/E1/anexos/) | Entregada el 16-11-2026 |
+| **E2: Ingesta y procesamiento** | [Informe PDF](entregas/E2/informe.pdf); [notebook del pipeline](entregas/E2/src/pipeline_E2.ipynb); [anexos](entregas/E2/anexos/) (DAG editable y notebook ejecutado en HTML) | Entregada el 02-12-2026 |
+| **E3: Datos para ML y arquitectura final** | [Informe PDF](entregas/E3/informe.pdf); [notebook del pipeline y del modelo](entregas/E3/src/pipeline_E3.ipynb); [anexos](entregas/E3/anexos/) (arquitectura editable, figura del modelo, manifiestos del dataset y del modelo, notebook ejecutado en HTML) | Entregada el 16-12-2026 |
 
 El registro de decisiones del proyecto está en [`decisiones.md`](decisiones.md).
 
@@ -39,6 +39,12 @@ entregas/
     src/
       pipeline_E2.ipynb  ← pipeline bronce → plata → oro con DuckDB (se ejecuta de principio a fin)
     anexos/            ← Figura1_DAG (png y pptx editable) y pipeline_E2.html (notebook ya ejecutado)
+  E3/
+    informe.pdf        ← informe final (integra lo esencial de la E1 y la E2)
+    src/
+      pipeline_E3.ipynb  ← evolución del pipeline de la E2 + tabla de modelamiento, modelo base y versión de los datos
+    anexos/            ← Figura1_modelo_base.png, Figura2_arquitectura_final (png y pptx editable),
+                          manifest_dataset.json, manifest_modelo.json y pipeline_E3.html (notebook ya ejecutado)
 pyproject.toml         ← versión de Python y dependencias (uv)
 uv.lock                ← versiones exactas, para reproducir el entorno
 datos/
@@ -51,7 +57,20 @@ Los datos los entrega el curso en Canvas y **no se suben** a este repositorio. L
 
 ## Entorno y ejecución
 
-### E2: pipeline (notebook principal)
+### E3: pipeline completo y modelo (notebook principal)
+
+1.  Ubicar los datos como indica [`datos/README.md`](datos/README.md).
+
+2.  Desde la carpeta del proyecto:
+
+    ``` bash
+    uv sync
+    uv run jupyter lab
+    ```
+
+3.  Abrir `entregas/E3/src/pipeline_E3.ipynb` y ejecutar *Kernel → Restart Kernel and Run All Cells*. El notebook termina con 12 verificaciones automáticas y deja la figura del modelo y los manifiestos en `entregas/E3/anexos/`.
+
+### E2: pipeline (notebook de la entrega anterior)
 
 1.  Descomprimir `foodcom.rar` y `wearable.rar` dentro de `datos/`, como indica [`datos/README.md`](datos/README.md).
 
@@ -88,4 +107,4 @@ La E1 no exige código. El notebook `entregas/E1/anexos/explorar_bases.ipynb` do
 | Entrega | Qué se construye sobre la E1 |
 |----|----|
 | E2 ✅ | Notebook con DuckDB: bronce (crudo por fecha de recepción) → plata (14 reglas de calidad, Parquet particionado por día local) → oro (`fct_balance_diario`, `fct_comida` y 4 dimensiones, por mes); C4–C6; medición CSV vs. Parquet y poda de particiones; análisis de escala. |
-| E3 | Tabla de modelamiento usuario-día (la misma granularidad del hecho): objetivo = kcal gastadas del día; variables disponibles a las 18:00 (gasto y pasos hasta las 18:00, pasos de las últimas 3 h, promedio de los 7 días previos, tipo de día, modelo de reloj); separación temporal; referencia trivial = promedio histórico del usuario. |
+| E3 ✅ | Regla R15 (comidas repetidas por contenido); prueba con tope de memoria y límites recalculados; tabla de modelamiento usuario-día con variables *point-in-time* a las 18:00; regresión lineal vs. promedio del usuario y regla C5 con separación temporal; snapshot y manifiestos; arquitectura en AWS con Delta Lake, DuckDB, Dagster y MLflow, costos y operación. |
