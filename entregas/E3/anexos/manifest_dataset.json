@@ -1,0 +1,51 @@
+{
+  "dataset": "ml_gasto_18h_v1",
+  "descripcion": "Una fila por usuario-día; objetivo = kcal gastadas en el día; variables disponibles a las 18:00 locales",
+  "fecha_corte_datos": "2008-02-14",
+  "periodo": [
+    "2007-12-19",
+    "2008-02-13"
+  ],
+  "filas": 5652,
+  "usuarios": 110,
+  "columnas": [
+    "usuario_key",
+    "usuario_id",
+    "fecha_key",
+    "fecha",
+    "corte_utc",
+    "kcal_hasta_corte",
+    "pasos_hasta_corte",
+    "pasos_ultimas_3h",
+    "cobertura_hasta_corte",
+    "kcal_media_7d",
+    "dias_previos_con_datos",
+    "minutos_actividad_hasta_corte",
+    "fin_de_semana",
+    "es_fitband",
+    "y_kcal_dia",
+    "pct_cobertura"
+  ],
+  "ubicacion": "datos/lake/oro/snapshots/ml_gasto_18h_v1/ml_gasto_18h.parquet",
+  "huella_contenido_md5": "706474df1ccd0cdd336127e0385d229f",
+  "huella_crudo_sha256": "e0973405909523fa8f8fa7b473d2c9841e133e8d924161cef4ec1457e4fc1ef9",
+  "parametros": {
+    "FRACCION_MUESTRA": 0.5,
+    "HORA_CORTE": 18,
+    "VENTANA_REPROCESO": 5,
+    "KCAL_MAX_PORCION": 3000,
+    "VENTANA_DUP_COMIDA": 10,
+    "FIN_ENTRENAMIENTO": "2008-01-24",
+    "INICIO_PRUEBA": "2008-01-30"
+  },
+  "codigo": {
+    "notebook": "entregas/E3/src/pipeline_E3.ipynb",
+    "commit_git": null
+  },
+  "librerias": {
+    "python": "3.11.18",
+    "duckdb": "2.0.0",
+    "pandas": "3.1.1",
+    "scikit-learn": "1.9.1"
+  }
+}

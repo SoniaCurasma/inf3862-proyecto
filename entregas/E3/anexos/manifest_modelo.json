@@ -1,0 +1,46 @@
+{
+  "modelo": "gasto_dia_18h",
+  "version": "v1",
+  "algoritmo": "sklearn.linear_model.LinearRegression",
+  "dataset": "ml_gasto_18h_v1",
+  "huella_dataset_md5": "706474df1ccd0cdd336127e0385d229f",
+  "entrenamiento": [
+    "2007-12-19",
+    "2008-01-24"
+  ],
+  "prueba": [
+    "2008-01-30",
+    "2008-02-13"
+  ],
+  "variables": [
+    "kcal_hasta_corte",
+    "pasos_hasta_corte",
+    "pasos_ultimas_3h",
+    "cobertura_hasta_corte",
+    "kcal_media_7d",
+    "minutos_actividad_hasta_corte",
+    "fin_de_semana",
+    "es_fitband"
+  ],
+  "coeficientes": {
+    "kcal_hasta_corte": 0.6919,
+    "pasos_hasta_corte": 0.0071,
+    "pasos_ultimas_3h": 0.0112,
+    "cobertura_hasta_corte": -1141.9659,
+    "kcal_media_7d": 0.5175,
+    "minutos_actividad_hasta_corte": 0.9885,
+    "fin_de_semana": 1.4374,
+    "es_fitband": 3.2674
+  },
+  "intercepto": 967.75,
+  "metricas_prueba": {
+    "MAE": 103.7,
+    "RMSE": 152.7,
+    "sesgo": 2.1
+  },
+  "referencia_promedio_usuario_MAE": 136.2,
+  "codigo": {
+    "notebook": "entregas/E3/src/pipeline_E3.ipynb",
+    "commit_git": null
+  }
+}
